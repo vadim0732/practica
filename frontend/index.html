@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои задачи</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1>📋 Мой ToDo</h1>
+                <div id="auth-section">
+                    <div id="user-info" style="display:none">
+                        <span id="username"></span>
+                        <button id="logout-btn">Выйти</button>
+                    </div>
+                    <div id="login-form">
+                        <input type="text" id="login-username" placeholder="Имя пользователя">
+                        <input type="password" id="login-password" placeholder="Пароль">
+                        <button id="login-btn">Войти</button>
+                        <button id="register-btn">Регистрация</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <div class="container">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="stats" id="stats-panel">
+                        <h3>📊 Статистика</h3>
+                        <div id="stats-content">
+                            <p>Загрузка...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="filters">
+                        <h3>🔍 Фильтры и поиск</h3>
+                        
+                        <!-- ПОЛЕ ПОИСКА -->
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="🔍 Поиск по задачам...">
+                        </div>
+                        
+                        <select id="filter-status">
+                            <option value="all">Все статусы</option>
+                            <option value="todo">⏳ Нужно сделать</option>
+                            <option value="in_progress">🔄 В процессе</option>
+                            <option value="done">✅ Готово</option>
+                            <option value="cancelled">❌ Отменено</option>
+                        </select>
+                        <select id="filter-priority">
+                            <option value="all">Все приоритеты</option>
+                            <option value="low">🟢 Низкий</option>
+                            <option value="medium">🟡 Средний</option>
+                            <option value="high">🟠 Высокий</option>
+                            <option value="critical">🔴 Критический</option>
+                        </select>
+                    </div>
+                </aside>
+
+                <!-- Task List -->
+                <section class="task-section">
+                    <div class="task-header">
+                        <h2>Мои задачи</h2>
+                        <button id="add-task-btn" class="btn-primary">+ Добавить задачу</button>
+                    </div>
+                    <div id="task-list">
+                        <p class="empty-state">Войдите, чтобы увидеть задачи</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Модальное окно для добавления/редактирования -->
+        <div id="task-modal" class="modal" style="display:none">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modal-title">Добавить задачу</h2>
+                <form id="task-form">
+                    <input type="hidden" id="task-id">
+                    <div class="form-group">
+                        <label for="task-title">Название *</label>
+                        <input type="text" id="task-title" required placeholder="Введите название задачи">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-description">Описание</label>
+                        <textarea id="task-description" rows="3" placeholder="Подробное описание задачи"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority">Приоритет</label>
+                        <select id="task-priority">
+                            <option value="low">🟢 Низкий</option>
+                            <option value="medium" selected>🟡 Средний</option>
+                            <option value="high">🟠 Высокий</option>
+                            <option value="critical">🔴 Критический</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-status">Статус</label>
+                        <select id="task-status">
+                            <option value="todo">⏳ Нужно сделать</option>
+                            <option value="in_progress">🔄 В процессе</option>
+                            <option value="done">✅ Готово</option>
+                            <option value="cancelled">❌ Отменено</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-due">Дедлайн</label>
+                        <input type="datetime-local" id="task-due">
+                    </div>
+                    <button type="submit" class="btn-primary">💾 Сохранить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
